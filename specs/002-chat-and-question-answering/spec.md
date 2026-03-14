@@ -94,7 +94,7 @@ A user can create new chat sessions and view their chat history. Each session ma
 
 ### User Story 4 — Handle Empty Knowledge Base (Priority: P4)
 
-When no documents have been uploaded, the user should be informed that the system cannot answer questions and prompted to upload documents first.
+When no documents have been uploaded and the user submits a question, the system should return a clear error message prompting the user to upload documents first.
 
 **Why this priority**: Graceful degradation prevents user confusion when the prerequisite (indexed documents) is missing.
 
@@ -103,7 +103,7 @@ When no documents have been uploaded, the user should be informed that the syste
 **Acceptance Scenarios**:
 
 1. **Given** no documents are in `ready` state, **When** the user submits a question, **Then** the system returns a message: "No documents have been indexed yet. Please upload documents before asking questions."
-2. **Given** no documents are in `ready` state, **When** the user views the chat page, **Then** an informational banner is displayed indicating the knowledge base is empty.
+2. **Given** all documents are in `failed` state, **When** the user submits a question, **Then** the same "No documents have been indexed" message is returned (failed documents are not queryable).
 
 ---
 

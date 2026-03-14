@@ -267,7 +267,7 @@
     - Source attribution display below each answer (collapsible, with filename, excerpt, score)
     - Loading indicator during answer generation
     - Empty state for new sessions
-    - Empty knowledge base banner
+    - Empty knowledge base error on query submission
     - Error message display for pipeline failures
     - Session deletion with confirmation
   - **Modules**: `frontend/src/ChatPage.tsx`, `frontend/src/api.ts`, `frontend/src/index.css`, `frontend/src/main.tsx`
