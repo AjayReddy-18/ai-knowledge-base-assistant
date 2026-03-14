@@ -8,13 +8,13 @@
 
 ## Phase 1 — Setup
 
-- [ ] T401 [INFRA] Add `pypdf` to `backend/requirements.txt` and install
+- [X] T401 [INFRA] Add `pypdf` to `backend/requirements.txt` and install
   - Add `pypdf>=4.0.0` to requirements.txt
   - Install in the virtual environment
   - **Acceptance**: `python -c "import pypdf; print(pypdf.__version__)"` succeeds
   - **Commit**: `chore: add pypdf dependency for PDF text extraction`
 
-- [ ] T402 [INFRA] Create `document_processing` package
+- [X] T402 [INFRA] Create `document_processing` package
   - Create `backend/src/app/services/document_processing/__init__.py`
   - Create `backend/tests/unit/services/document_processing/__init__.py`
   - Export `PDFDocumentProcessingService` from `__init__.py` (after T405)
@@ -25,7 +25,7 @@
 
 ## Phase 2 — Test Generation (RED)
 
-- [ ] T403 [TEST] Unit tests for PDFDocumentProcessingService
+- [X] T403 [TEST] Unit tests for PDFDocumentProcessingService
   - **File**: `backend/tests/unit/services/document_processing/test_pdf_document_processing_service.py`
   - Tests:
     - UT-401: Single-page PDF → extracts text, returns `{"text": ..., "page_count": 1}`
@@ -42,7 +42,7 @@
   - **Acceptance**: Tests exist, all fail (RED state — no production code yet)
   - **Commit**: `test: add unit tests for PDFDocumentProcessingService (RED)`
 
-- [ ] T404 [TEST] Integration tests for PDF ingestion pipeline
+- [X] T404 [TEST] Integration tests for PDF ingestion pipeline
   - **File**: `backend/tests/integration/test_pdf_ingestion_pipeline.py`
   - Tests:
     - IT-401: Upload valid PDF → ingestion completes, document reaches "ready", chunks contain real text
