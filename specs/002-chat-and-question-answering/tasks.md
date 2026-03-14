@@ -58,13 +58,13 @@
 
 **Purpose**: Define the new `LLMServiceInterface` and extend `VectorSearchServiceInterface` with a `search()` method. These are the seams enabling mock substitution in tests (Constitution Principles X, XII).
 
-- [ ] T105 [P] [INFRA] Define `LLMServiceInterface` in `backend/src/app/services/interfaces/llm_service.py`
+- [X] T105 [P] [INFRA] Define `LLMServiceInterface` in `backend/src/app/services/interfaces/llm_service.py`
   - **Description**: Abstract base class with `async generate(prompt: str) -> AsyncIterator[str]` for streaming token-by-token generation, and `async generate_full(prompt: str) -> dict` returning `{"text": str, "model_id": str, "prompt_tokens": int, "completion_tokens": int}`. The streaming method yields individual tokens. The full method returns the complete response at once (used when streaming is not needed).
   - **Tests**: Imported by `backend/tests/conftest.py` and integration conftest
   - **Modules**: `backend/src/app/services/interfaces/llm_service.py`
   - **Commit**: `feat: define LLMServiceInterface with streaming support`
 
-- [ ] T106 [P] [INFRA] Extend `VectorSearchServiceInterface` with `search()` method
+- [X] T106 [P] [INFRA] Extend `VectorSearchServiceInterface` with `search()` method
   - **Description**: Add `async search(query_vector: list[float], top_k: int = 5) -> list[dict]` to the existing interface. Each result dict contains: `document_id`, `document_filename`, `chunk_text`, `chunk_index`, `relevance_score`, `token_count`. The existing `store()` and `delete_by_document()` methods remain unchanged.
   - **Tests**: Imported by integration conftest; no existing tests break (additive change)
   - **Modules**: `backend/src/app/services/interfaces/vector_search_service.py`
