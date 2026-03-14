@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **Specification Gate**: Written specification exists and is approved
+- [ ] **Test Gate**: Test strategy defined (unit, integration, E2E Playwright)
+- [ ] **Coverage Gate**: Plan to achieve and maintain 100% line coverage
+- [ ] **Architecture Gate**: Layer boundaries respected (Domain → Application → AI Pipeline → API → UI)
+- [ ] **SOLID Gate**: Dependencies injected; interfaces defined for external services
+- [ ] **DRY Gate**: No duplicated logic planned; shared concerns identified
+- [ ] **UI Test Gate**: Playwright E2E tests planned for critical user flows
+- [ ] **Commit Gate**: Atomic commit strategy defined
+- [ ] **AI Isolation Gate**: AI services (LLM, Embedding, VectorSearch, DocumentProcessing) behind interfaces
+- [ ] **Observability Gate**: Structured logging planned for AI pipeline stages
 
 ## Project Structure
 
