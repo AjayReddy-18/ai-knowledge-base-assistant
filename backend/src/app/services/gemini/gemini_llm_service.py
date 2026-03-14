@@ -13,7 +13,7 @@ from app.services.interfaces.llm_service import LLMServiceInterface
 
 logger = logging.getLogger(__name__)
 
-_MODEL = "gemini-2.0-flash"
+_MODEL = "gemini-2.5-flash"
 
 
 class GeminiLLMService(LLMServiceInterface):

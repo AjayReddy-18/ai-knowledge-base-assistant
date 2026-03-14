@@ -61,7 +61,7 @@ def _gemini_shaped_llm_service() -> MagicMock:
     service.generate_full = AsyncMock(
         return_value={
             "text": "The answer from Gemini.",
-            "model_id": "gemini-2.0-flash",
+            "model_id": "gemini-2.5-flash",
             "prompt_tokens": 80,
             "completion_tokens": 6,
         }

@@ -157,7 +157,7 @@ class TestGenerateFull:
         result = await llm_service.generate_full("What is the meaning?")
 
         assert result["text"] == "The answer is 42."
-        assert result["model_id"] == "gemini-2.0-flash"
+        assert result["model_id"] == "gemini-2.5-flash"
         assert result["prompt_tokens"] == 100
         assert result["completion_tokens"] == 5
 
@@ -263,7 +263,7 @@ class TestStreamLogging:
                 pass
 
         log_text = caplog.text.lower()
-        assert "gemini-2.0-flash" in log_text or "generate" in log_text
+        assert "gemini-2.5-flash" in log_text or "generate" in log_text
 
 
 # =========================================================================
@@ -284,4 +284,4 @@ class TestNonStreamLogging:
             await llm_service.generate_full("test prompt")
 
         log_text = caplog.text.lower()
-        assert "gemini-2.0-flash" in log_text or "generate" in log_text
+        assert "gemini-2.5-flash" in log_text or "generate" in log_text

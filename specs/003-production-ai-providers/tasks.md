@@ -59,7 +59,7 @@
   - **Description**: Write 9 unit tests covering:
     - UT-320: `generate()` yields token strings from mocked stream
     - UT-321: `generate()` with API failure mid-stream raises error
-    - UT-322: `generate_full()` returns dict with `text`, `model_id="gemini-2.0-flash"`, `prompt_tokens`, `completion_tokens`
+    - UT-322: `generate_full()` returns dict with `text`, `model_id="gemini-2.5-flash"`, `prompt_tokens`, `completion_tokens`
     - UT-323: `generate_full()` with API error raises descriptive error
     - UT-324: API 429 rate limit → raises error with "rate limited" message
     - UT-325: API timeout → raises timeout error
@@ -134,13 +134,13 @@
   - **Description**: Create `GeminiLLMService` implementing `LLMServiceInterface`:
     - Constructor accepts `api_key: str`, creates `genai.Client(api_key=api_key)` once.
     - `generate(prompt: str) -> AsyncIterator[str]`:
-      1. Call `self._client.aio.models.generate_content_stream(model="gemini-2.0-flash", contents=prompt, config={"temperature": 0.3, "max_output_tokens": 2048})`.
+      1. Call `self._client.aio.models.generate_content_stream(model="gemini-2.5-flash", contents=prompt, config={"temperature": 0.3, "max_output_tokens": 2048})`.
       2. Async iterate over response chunks, yielding `chunk.text` for each.
       3. Log: model, prompt length, latency, status.
     - `async generate_full(prompt: str) -> dict`:
-      1. Call `self._client.aio.models.generate_content(model="gemini-2.0-flash", contents=prompt, config={"temperature": 0.3, "max_output_tokens": 2048})`.
+      1. Call `self._client.aio.models.generate_content(model="gemini-2.5-flash", contents=prompt, config={"temperature": 0.3, "max_output_tokens": 2048})`.
       2. Extract text, usage metadata.
-      3. Return `{"text": response.text, "model_id": "gemini-2.0-flash", "prompt_tokens": usage.prompt_token_count, "completion_tokens": usage.candidates_token_count}`.
+      3. Return `{"text": response.text, "model_id": "gemini-2.5-flash", "prompt_tokens": usage.prompt_token_count, "completion_tokens": usage.candidates_token_count}`.
       4. Log: model, prompt/completion tokens, latency, status.
     - Error handling: catch `google.genai` exceptions and map to descriptive error messages.
   - **Tests**: `backend/tests/unit/services/test_gemini_llm_service.py` (9 tests → Green)

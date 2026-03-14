@@ -13,6 +13,9 @@ markers = [
     "unit: Unit tests — deterministic logic in isolation",
     "integration: Integration tests — component interaction with mocked externals",
 ]
+filterwarnings = [
+    "ignore:'_UnionGenericAlias' is deprecated:DeprecationWarning:google.genai",
+]
 
 [tool.coverage.run]
 source = ["src"]
