@@ -109,7 +109,7 @@
 
 **Prerequisites**: Phases 1, 2, and 3 must be complete.
 
-- [ ] T109 [US1] Implement `RAGPipelineService` in `backend/src/app/services/rag_pipeline_service.py`
+- [X] T109 [US1] Implement `RAGPipelineService` in `backend/src/app/services/rag_pipeline_service.py`
   - **Description**: Create `RAGPipelineService` accepting all dependencies via constructor injection: `embedding_service`, `vector_search_service`, `llm_service`, `prompt_builder`, `query_repository`, `context_repository`, `response_repository`, `session_repository`, `document_repository`. Implement `async execute(query: UserQuery) -> AsyncIterator[dict]` that yields SSE-compatible event dicts:
     1. Transition query to `retrieving`, save
     2. Embed question via `embedding_service.embed()`
