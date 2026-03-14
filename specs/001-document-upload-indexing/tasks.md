@@ -198,13 +198,13 @@
     4. Accept `overrides` dict mapping interface types to mock instances (for testing)
     5. Include document routes
     6. Register error handlers
-    7. Ingestion must run synchronously within the upload request (for simplicity in MVP)
+    7. Ingestion runs asynchronously via FastAPI `BackgroundTasks` (upload returns 201 immediately, processing continues in background)
   - **Tests**: `backend/tests/integration/conftest.py` (imports `create_app`), all integration tests
   - **Modules**: `backend/src/app/main.py`
   - **Commit**: `feat: implement FastAPI app factory with dependency injection`
 
 - [x] T017 [INFRA] Implement in-memory document repository in `backend/src/app/domain/repositories.py`
-  - **Description**: Simple dict-backed async repositories: `InMemoryDocumentRepository` (save, find_by_id, find_all, delete) and `InMemoryEmbeddingRepository` (save_batch, delete_by_document_id, count_by_document_id). These are the default concrete implementations used by the app factory. Integration tests use real instances of these.
+  - **Description**: Simple dict-backed async repositories: `InMemoryDocumentRepository` (save, find_by_id, find_all, delete) and `InMemoryEmbeddingRepository` (save_batch, delete_by_document_id). These are the default concrete implementations used by the app factory. Integration tests use real instances of these.
   - **Tests**: Validated transitively by all integration tests (CRUD operations must persist within a test)
   - **Modules**: `backend/src/app/domain/repositories.py`
   - **Commit**: `feat: implement in-memory repositories for Document and Embedding`
@@ -220,7 +220,7 @@
 **Prerequisites**: Phase 6 must be complete.
 
 - [x] T018 [US1] Wire ingestion pipeline to trigger after upload in `backend/src/app/api/routes/documents.py`
-  - **Description**: After the upload endpoint creates the Document and returns 201, invoke `DocumentIngestionService.ingest()` synchronously. On failure, the ingestion service handles the document status internally.
+  - **Description**: After the upload endpoint creates the Document and returns 201, schedule `DocumentIngestionService.ingest()` via FastAPI `BackgroundTasks`. The response returns immediately; ingestion runs asynchronously. On failure, the ingestion service handles the document status internally.
   - **Tests**: `backend/tests/integration/test_ingestion_pipeline.py` (5 tests)
     - IT-004 (full pipeline → ready)
     - IT-005 (parse failure → failed)
