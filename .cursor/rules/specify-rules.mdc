@@ -1,0 +1,35 @@
+---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# ai-knowledge-base-assistant Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-03-14
+
+## Active Technologies
+
+- Python 3.11+ (backend only — no frontend changes) + FastAPI, Pydantic, uvicorn (existing); `google-genai` (new) (003-production-ai-providers)
+
+## Project Structure
+
+```text
+src/
+tests/
+```
+
+## Commands
+
+cd src [ONLY COMMANDS FOR ACTIVE TECHNOLOGIES][ONLY COMMANDS FOR ACTIVE TECHNOLOGIES] pytest [ONLY COMMANDS FOR ACTIVE TECHNOLOGIES][ONLY COMMANDS FOR ACTIVE TECHNOLOGIES] ruff check .
+
+## Code Style
+
+Python 3.11+ (backend only — no frontend changes): Follow standard conventions
+
+## Recent Changes
+
+- 003-production-ai-providers: Added Python 3.11+ (backend only — no frontend changes) + FastAPI, Pydantic, uvicorn (existing); `google-genai` (new)
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->
