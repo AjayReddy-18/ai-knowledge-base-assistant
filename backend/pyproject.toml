@@ -1,0 +1,23 @@
+[project]
+name = "ai-knowledge-base-assistant"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"
+markers = [
+    "unit: Unit tests — deterministic logic in isolation",
+    "integration: Integration tests — component interaction with mocked externals",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*", "src/app/services/stubs/*"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
