@@ -127,13 +127,13 @@ event: retrieval_complete
 data: {"sources": [{"documentFilename": "arch.pdf", "chunkExcerpt": "The auth...", "relevanceScore": 0.92, "rank": 1}]}
 
 event: token
-data: {"text": "The"}
+data: {"token": "The"}
 
 event: token
-data: {"text": " authentication"}
+data: {"token": " authentication"}
 
 event: token
-data: {"text": " module"}
+data: {"token": " module"}
 
 ...
 
