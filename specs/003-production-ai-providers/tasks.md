@@ -130,7 +130,7 @@
 
 **Prerequisites**: Phase 2 (test files committed). Can run in parallel with Phase 3.
 
-- [ ] T308 [US2] Implement `GeminiLLMService` in `backend/src/app/services/gemini/gemini_llm_service.py`
+- [X] T308 [US2] Implement `GeminiLLMService` in `backend/src/app/services/gemini/gemini_llm_service.py`
   - **Description**: Create `GeminiLLMService` implementing `LLMServiceInterface`:
     - Constructor accepts `api_key: str`, creates `genai.Client(api_key=api_key)` once.
     - `generate(prompt: str) -> AsyncIterator[str]`:
@@ -147,7 +147,7 @@
   - **Modules**: `backend/src/app/services/gemini/gemini_llm_service.py`
   - **Commit**: `feat: implement GeminiLLMService with streaming and error handling`
 
-- [ ] T309 [INFRA] Update `backend/src/app/services/gemini/__init__.py` to export `GeminiLLMService`
+- [X] T309 [INFRA] Update `backend/src/app/services/gemini/__init__.py` to export `GeminiLLMService`
   - **Description**: Add import and `__all__` entry for `GeminiLLMService`.
   - **Tests**: Validated transitively by import in unit tests
   - **Modules**: `backend/src/app/services/gemini/__init__.py`
