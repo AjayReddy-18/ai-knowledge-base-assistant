@@ -16,13 +16,13 @@
 
 **Purpose**: Add the new dependency and create the package structure.
 
-- [ ] T301 [INFRA] Add `google-genai` to `backend/requirements.txt`
+- [X] T301 [INFRA] Add `google-genai` to `backend/requirements.txt`
   - **Description**: Add `google-genai>=1.0.0` to `backend/requirements.txt`. Run `pip install -r requirements.txt` to verify installation.
   - **Tests**: None (infrastructure)
   - **Modules**: `backend/requirements.txt`
   - **Commit**: `chore: add google-genai dependency`
 
-- [ ] T302 [INFRA] Create `backend/src/app/services/gemini/` package with `__init__.py`
+- [X] T302 [INFRA] Create `backend/src/app/services/gemini/` package with `__init__.py`
   - **Description**: Create the `gemini/` package directory with an `__init__.py` that will export `GeminiEmbeddingService` and `GeminiLLMService`. Initially import nothing (the classes don't exist yet). Add the `gemini/` package to coverage omit in `pyproject.toml` temporarily — it will be un-omitted once tests cover it.
   - **Tests**: None (infrastructure)
   - **Modules**: `backend/src/app/services/gemini/__init__.py`
@@ -93,7 +93,7 @@
 
 **Prerequisites**: Phase 2 (test files committed).
 
-- [ ] T306 [US1] Implement `GeminiEmbeddingService` in `backend/src/app/services/gemini/gemini_embedding_service.py`
+- [X] T306 [US1] Implement `GeminiEmbeddingService` in `backend/src/app/services/gemini/gemini_embedding_service.py`
   - **Description**: Create `GeminiEmbeddingService` implementing `EmbeddingServiceInterface`:
     - Constructor accepts `api_key: str`, creates `genai.Client(api_key=api_key)` once.
     - `async embed(text: str) -> list[float]`:
@@ -114,7 +114,7 @@
   - **Modules**: `backend/src/app/services/gemini/gemini_embedding_service.py`
   - **Commit**: `feat: implement GeminiEmbeddingService with error handling and logging`
 
-- [ ] T307 [INFRA] Update `backend/src/app/services/gemini/__init__.py` to export `GeminiEmbeddingService`
+- [X] T307 [INFRA] Update `backend/src/app/services/gemini/__init__.py` to export `GeminiEmbeddingService`
   - **Description**: Add import and `__all__` entry for `GeminiEmbeddingService`.
   - **Tests**: Validated transitively by import in unit tests
   - **Modules**: `backend/src/app/services/gemini/__init__.py`
