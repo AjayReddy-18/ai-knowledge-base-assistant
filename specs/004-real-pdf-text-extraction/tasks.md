@@ -56,7 +56,7 @@
 
 ## Phase 3 — Implementation (GREEN)
 
-- [ ] T405 [US1] Implement PDFDocumentProcessingService
+- [X] T405 [US1] Implement PDFDocumentProcessingService
   - **File**: `backend/src/app/services/document_processing/pdf_document_processing_service.py`
   - Class: `PDFDocumentProcessingService` implementing `DocumentProcessingServiceInterface`
   - Method: `async def parse(self, file_content: bytes) -> dict`
@@ -69,7 +69,7 @@
   - **Acceptance**: All unit tests (T403) pass; UT-401 through UT-410 GREEN
   - **Commit**: `feat: implement PDFDocumentProcessingService with pypdf`
 
-- [ ] T406 [INFRA] Export PDFDocumentProcessingService from package __init__
+- [X] T406 [INFRA] Export PDFDocumentProcessingService from package __init__
   - **File**: `backend/src/app/services/document_processing/__init__.py`
   - Add: `from .pdf_document_processing_service import PDFDocumentProcessingService`
   - **Acceptance**: `from app.services.document_processing import PDFDocumentProcessingService` works
@@ -79,7 +79,7 @@
 
 ## Phase 4 — Pipeline Wiring
 
-- [ ] T407 [US1] Wire PDFDocumentProcessingService as default in app factory
+- [X] T407 [US1] Wire PDFDocumentProcessingService as default in app factory
   - **File**: `backend/src/app/main.py`
   - Changes:
     1. Import `PDFDocumentProcessingService` from `app.services.document_processing`
@@ -93,7 +93,7 @@
 
 ## Phase 5 — Coverage and Final Verification
 
-- [ ] T408 [INFRA] Verify 100% coverage and all tests pass
+- [X] T408 [INFRA] Verify 100% coverage and all tests pass
   - Run full test suite: `pytest tests/ --cov=src --cov-report=term-missing`
   - Verify: 100% line coverage maintained
   - Verify: All existing tests (unit, integration) continue to pass

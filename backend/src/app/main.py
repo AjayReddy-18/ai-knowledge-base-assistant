@@ -18,6 +18,7 @@ from app.domain.repositories import (
     InMemoryUserQueryRepository,
 )
 from app.services.document_ingestion_service import DocumentIngestionService
+from app.services.document_processing import PDFDocumentProcessingService
 from app.services.gemini import GeminiEmbeddingService, GeminiLLMService
 from app.services.interfaces.document_processing_service import DocumentProcessingServiceInterface
 from app.services.interfaces.embedding_service import EmbeddingServiceInterface
@@ -68,7 +69,7 @@ def create_app(overrides: dict | None = None) -> FastAPI:
         embedding_service = overrides.get(EmbeddingServiceInterface, StubEmbeddingService())
 
     vector_search_service = overrides.get(VectorSearchServiceInterface, StubVectorSearchService())
-    document_processing_service = overrides.get(DocumentProcessingServiceInterface, StubDocumentProcessingService())
+    document_processing_service = overrides.get(DocumentProcessingServiceInterface, PDFDocumentProcessingService())
     storage_service = overrides.get(StorageServiceInterface, StubStorageService())
 
     if gemini_api_key and LLMServiceInterface not in overrides:
