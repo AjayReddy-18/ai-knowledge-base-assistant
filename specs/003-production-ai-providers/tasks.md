@@ -163,7 +163,7 @@
 
 **Prerequisites**: Phases 3 and 4 (Gemini service classes exist).
 
-- [ ] T310 [US3] Update `backend/src/app/main.py` with environment-based provider selection
+- [X] T310 [US3] Update `backend/src/app/main.py` with environment-based provider selection
   - **Description**: Modify `create_app()`:
     1. Import `os` at the top of the file.
     2. Read `gemini_api_key = os.environ.get("GEMINI_API_KEY")`.

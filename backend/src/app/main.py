@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import logging
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -15,6 +18,7 @@ from app.domain.repositories import (
     InMemoryUserQueryRepository,
 )
 from app.services.document_ingestion_service import DocumentIngestionService
+from app.services.gemini import GeminiEmbeddingService, GeminiLLMService
 from app.services.interfaces.document_processing_service import DocumentProcessingServiceInterface
 from app.services.interfaces.embedding_service import EmbeddingServiceInterface
 from app.services.interfaces.llm_service import LLMServiceInterface
@@ -30,6 +34,8 @@ from app.services.stubs import (
     StubVectorSearchService,
 )
 
+logger = logging.getLogger(__name__)
+
 
 def create_app(overrides: dict | None = None) -> FastAPI:
     app = FastAPI()
@@ -42,6 +48,13 @@ def create_app(overrides: dict | None = None) -> FastAPI:
         allow_headers=["*"],
     )
 
+    gemini_api_key = os.environ.get("GEMINI_API_KEY")
+    if gemini_api_key is not None and not gemini_api_key.strip():
+        raise ValueError(
+            "GEMINI_API_KEY is set but empty. "
+            "Provide a valid key or unset the variable."
+        )
+
     doc_repo = InMemoryDocumentRepository()
     emb_repo = InMemoryEmbeddingRepository()
     session_repo = InMemoryChatSessionRepository()
@@ -49,11 +62,22 @@ def create_app(overrides: dict | None = None) -> FastAPI:
     context_repo = InMemoryRetrievedContextRepository()
     response_repo = InMemoryAIResponseRepository()
 
-    embedding_service = overrides.get(EmbeddingServiceInterface, StubEmbeddingService())
+    if gemini_api_key and EmbeddingServiceInterface not in overrides:
+        embedding_service = GeminiEmbeddingService(api_key=gemini_api_key)
+    else:
+        embedding_service = overrides.get(EmbeddingServiceInterface, StubEmbeddingService())
+
     vector_search_service = overrides.get(VectorSearchServiceInterface, StubVectorSearchService())
     document_processing_service = overrides.get(DocumentProcessingServiceInterface, StubDocumentProcessingService())
     storage_service = overrides.get(StorageServiceInterface, StubStorageService())
-    llm_service = overrides.get(LLMServiceInterface, StubLLMService())
+
+    if gemini_api_key and LLMServiceInterface not in overrides:
+        llm_service = GeminiLLMService(api_key=gemini_api_key)
+    else:
+        llm_service = overrides.get(LLMServiceInterface, StubLLMService())
+
+    provider_label = "Gemini" if gemini_api_key and not overrides else "Stub"
+    logger.info("AI providers: %s", provider_label)
 
     ingestion_service = DocumentIngestionService(
         document_processing_service=document_processing_service,

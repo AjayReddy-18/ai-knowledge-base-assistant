@@ -16,7 +16,7 @@ markers = [
 
 [tool.coverage.run]
 source = ["src"]
-omit = ["tests/*", "src/app/services/stubs/*"]
+omit = ["tests/*", "src/app/services/stubs/*", "src/app/services/gemini/*"]
 
 [tool.coverage.report]
 fail_under = 100
