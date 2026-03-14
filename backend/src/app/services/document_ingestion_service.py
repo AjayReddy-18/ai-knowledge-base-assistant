@@ -68,16 +68,6 @@ class DocumentIngestionService:
             await self._fail_document(document, "Embedding generation failed.")
             return
 
-        try:
-            logger.info("index stage: storing %d embeddings", len(vectors))
-            await self._vector_search_service.store(vectors)
-        except Exception:
-            await self._embedding_repository.delete_by_document_id(document.id)
-            await self._fail_document(
-                document, "Failed to store embeddings in vector index."
-            )
-            return
-
         embeddings = [
             Embedding(
                 id=uuid.uuid4(),
@@ -91,6 +81,17 @@ class DocumentIngestionService:
             )
             for i, chunk in enumerate(chunks)
         ]
+
+        try:
+            logger.info("index stage: storing %d embeddings", len(embeddings))
+            await self._vector_search_service.store(embeddings)
+        except Exception:
+            await self._embedding_repository.delete_by_document_id(document.id)
+            await self._fail_document(
+                document, "Failed to store embeddings in vector index."
+            )
+            return
+
         await self._embedding_repository.save_batch(embeddings)
 
         document.chunk_count = len(chunks)

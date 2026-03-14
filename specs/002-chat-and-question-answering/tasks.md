@@ -257,7 +257,7 @@
   - **Tests created**: `frontend/e2e/chat-question-answering.spec.ts` (10 tests: E2E-101 through E2E-110)
   - **Commit**: `test: add Playwright E2E tests for chat and question answering (Red state)`
 
-- [ ] T120 [US1-US5] Implement ChatPage with all E2E-required UI elements in `frontend/src/ChatPage.tsx`
+- [X] T120 [US1-US5] Implement ChatPage with all E2E-required UI elements in `frontend/src/ChatPage.tsx`
   - **Description**: Chat interface with:
     - Session list sidebar with "New Chat" button
     - Chat message area showing query/response pairs chronologically
@@ -273,7 +273,7 @@
   - **Modules**: `frontend/src/ChatPage.tsx`, `frontend/src/api.ts`, `frontend/src/index.css`, `frontend/src/main.tsx`
   - **Commit**: `feat: implement chat page with SSE streaming and source attributions`
 
-- [ ] T121 [INFRA] Update Playwright config and backend stubs for chat E2E
+- [X] T121 [INFRA] Update Playwright config and backend stubs for chat E2E
   - **Description**: Ensure Playwright webServer starts backend with stub LLM and vector search services. Update `VITE_E2E` mode to also reset chat-related state on page load.
   - **Modules**: `frontend/playwright.config.ts`, `frontend/src/ChatPage.tsx`
   - **Commit**: `feat: configure E2E infrastructure for chat tests`

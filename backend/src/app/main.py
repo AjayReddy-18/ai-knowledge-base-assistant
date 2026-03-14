@@ -96,6 +96,8 @@ def create_app(overrides: dict | None = None) -> FastAPI:
         app.state.response_repository = InMemoryAIResponseRepository()
         ingestion_service._document_repository = app.state.document_repository
         ingestion_service._embedding_repository = app.state.embedding_repository
+        if hasattr(vector_search_service, "_index"):
+            vector_search_service._index = []
         rag_pipeline._query_repository = app.state.query_repository
         rag_pipeline._context_repository = app.state.context_repository
         rag_pipeline._response_repository = app.state.response_repository
