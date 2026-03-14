@@ -7,6 +7,7 @@ External services mocked (Constitution Principle XII):
   - VectorSearchService
   - DocumentProcessingService
   - StorageService
+  - LLMService
 
 Internal wiring is real:
   - API routes → Application services → Domain logic
@@ -15,7 +16,8 @@ Internal wiring is real:
 from __future__ import annotations
 
 import io
-from unittest.mock import AsyncMock
+import uuid
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -28,6 +30,13 @@ from app.services.interfaces.document_processing_service import (
 )
 from app.services.interfaces.storage_service import StorageServiceInterface
 
+try:
+    from app.services.interfaces.llm_service import LLMServiceInterface
+
+    _HAS_LLM_INTERFACE = True
+except ImportError:
+    _HAS_LLM_INTERFACE = False
+
 EMBEDDING_DIMENSION = 1536
 
 
@@ -37,14 +46,18 @@ def mock_externals(
     mock_vector_search_service: AsyncMock,
     mock_document_processing_service: AsyncMock,
     mock_storage_service: AsyncMock,
+    mock_llm_service: AsyncMock,
 ) -> dict:
     """Bundle all external service mocks for injection."""
-    return {
+    externals: dict = {
         EmbeddingServiceInterface: mock_embedding_service,
         VectorSearchServiceInterface: mock_vector_search_service,
         DocumentProcessingServiceInterface: mock_document_processing_service,
         StorageServiceInterface: mock_storage_service,
     }
+    if _HAS_LLM_INTERFACE:
+        externals[LLMServiceInterface] = mock_llm_service
+    return externals
 
 
 @pytest.fixture()
@@ -66,3 +79,18 @@ def make_pdf_upload(
     return {
         "file": (filename, io.BytesIO(content), content_type),
     }
+
+
+def make_search_results(count: int = 3) -> list[dict]:
+    """Create deterministic vector search results for RAG pipeline tests."""
+    results = []
+    for i in range(count):
+        results.append({
+            "document_id": str(uuid.uuid4()),
+            "document_filename": f"doc{i}.pdf",
+            "chunk_text": f"Relevant chunk {i} about authentication and security.",
+            "chunk_index": i,
+            "relevance_score": round(0.95 - i * 0.1, 2),
+            "token_count": 8,
+        })
+    return results

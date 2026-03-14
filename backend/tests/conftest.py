@@ -18,7 +18,7 @@ EMBEDDING_DIMENSION = 1536
 
 
 # ---------------------------------------------------------------------------
-# Domain entity factories
+# Domain entity factories — Feature 001
 # ---------------------------------------------------------------------------
 
 
@@ -79,7 +79,7 @@ def make_knowledge_index_attrs() -> dict[str, Any]:
 def mock_embedding_service() -> AsyncMock:
     """Mock EmbeddingService that returns fixed-dimension vectors."""
     service = AsyncMock()
-    service.embed.return_value = [[0.1] * EMBEDDING_DIMENSION]
+    service.embed.return_value = [0.1] * EMBEDDING_DIMENSION
     service.embed_batch.return_value = [
         [0.1] * EMBEDDING_DIMENSION,
         [0.2] * EMBEDDING_DIMENSION,
@@ -89,10 +89,11 @@ def mock_embedding_service() -> AsyncMock:
 
 @pytest.fixture()
 def mock_vector_search_service() -> AsyncMock:
-    """Mock VectorSearchService that accepts writes silently."""
+    """Mock VectorSearchService with store, delete, and search."""
     service = AsyncMock()
     service.store.return_value = None
     service.delete_by_document.return_value = None
+    service.search.return_value = []
     return service
 
 
@@ -135,3 +136,27 @@ def mock_embedding_repository() -> AsyncMock:
     repo.delete_by_document_id.return_value = None
     repo.count_by_document_id.return_value = 0
     return repo
+
+
+# ---------------------------------------------------------------------------
+# Service mocks — Feature 002 (Chat & RAG Pipeline)
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture()
+def mock_llm_service() -> AsyncMock:
+    """Mock LLMService that yields deterministic tokens."""
+    service = AsyncMock()
+
+    async def _generate(prompt: str):
+        for token in ["The", " answer", " is", " 42."]:
+            yield token
+
+    service.generate = MagicMock(side_effect=_generate)
+    service.generate_full.return_value = {
+        "text": "The answer is 42.",
+        "model_id": "gpt-4",
+        "prompt_tokens": 100,
+        "completion_tokens": 5,
+    }
+    return service
