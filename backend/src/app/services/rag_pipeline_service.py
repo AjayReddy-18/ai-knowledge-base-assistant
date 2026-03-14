@@ -53,6 +53,7 @@ class RAGPipelineService:
             stage = "embedding"
             query_vector = await self._embedding_service.embed(query.question_text)
             query.question_embedding = query_vector
+            logger.info("query=%s stage=embedding_complete", query.id)
 
             stage = "searching"
             search_results = await self._vector_search_service.search(
@@ -92,6 +93,7 @@ class RAGPipelineService:
                 for i, r in enumerate(search_results)
             ]
             prompt = self._prompt_builder.build(query.question_text, context_chunks)
+            logger.info("query=%s stage=prompt_built", query.id)
 
             stage = "llm_generation"
             answer_tokens: list[str] = []
@@ -165,7 +167,7 @@ class RAGPipelineService:
                 "data": {"message": error_msg, "error": error_code},
             }
 
-    async def check_documents_available(self) -> bool:  # pragma: no cover
+    async def check_documents_available(self) -> bool:
         docs = await self._document_repository.find_all()
         return any(
             getattr(getattr(d, "status", None), "value", None) == "ready"

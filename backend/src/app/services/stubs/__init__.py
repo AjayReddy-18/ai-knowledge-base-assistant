@@ -1,6 +1,7 @@
 from app.services.stubs.stub_services import (
     StubDocumentProcessingService,
     StubEmbeddingService,
+    StubLLMService,
     StubStorageService,
     StubVectorSearchService,
 )
@@ -8,6 +9,7 @@ from app.services.stubs.stub_services import (
 __all__ = [
     "StubDocumentProcessingService",
     "StubEmbeddingService",
+    "StubLLMService",
     "StubStorageService",
     "StubVectorSearchService",
 ]

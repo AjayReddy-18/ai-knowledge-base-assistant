@@ -72,3 +72,94 @@ class DocumentStatusResponse(BaseModel):
 class ErrorResponse(BaseModel):
     error: str
     message: str
+
+
+# ---------------------------------------------------------------------------
+# Chat / RAG schemas — Feature 002
+# ---------------------------------------------------------------------------
+
+
+class ChatSessionResponse(BaseModel):
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        populate_by_name=True,
+    )
+
+    id: str
+    title: Optional[str] = None
+    message_count: int = 0
+    created_at: str
+    updated_at: str
+
+    @classmethod
+    def from_entity(cls, session) -> ChatSessionResponse:
+        return cls(
+            id=str(session.id),
+            title=session.title,
+            message_count=session.message_count,
+            created_at=session.created_at.isoformat(),
+            updated_at=session.updated_at.isoformat(),
+        )
+
+
+class ChatSessionListResponse(BaseModel):
+    sessions: list[ChatSessionResponse]
+    total: int
+
+
+class SourceResponse(BaseModel):
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        populate_by_name=True,
+    )
+
+    document_filename: str
+    chunk_excerpt: str
+    relevance_score: float
+    rank: int
+
+
+class QueryMessageResponse(BaseModel):
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        populate_by_name=True,
+    )
+
+    type: str = "query"
+    id: str
+    question_text: str
+    status: str
+    created_at: str
+
+
+class ResponseMessageResponse(BaseModel):
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        populate_by_name=True,
+    )
+
+    type: str = "response"
+    id: str
+    query_id: str
+    answer_text: str
+    sources: list[SourceResponse]
+    model_id: str
+    created_at: str
+
+
+class ChatSessionDetailResponse(BaseModel):
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        populate_by_name=True,
+    )
+
+    id: str
+    title: Optional[str] = None
+    message_count: int = 0
+    created_at: str
+    updated_at: str
+    messages: list[dict]
+
+
+class QueryRequest(BaseModel):
+    question: str

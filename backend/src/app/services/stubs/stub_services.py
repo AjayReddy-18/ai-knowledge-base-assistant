@@ -41,3 +41,19 @@ class StubStorageService:
 
     async def delete(self, path: str) -> None:
         pass
+
+
+class StubLLMService:
+    def generate(self, prompt: str):
+        async def _stream():
+            for token in ["Based", " on", " the", " provided", " context,", " here", " is", " the", " answer."]:
+                yield token
+        return _stream()
+
+    async def generate_full(self, prompt: str) -> dict:
+        return {
+            "text": "Based on the provided context, here is the answer.",
+            "model_id": "stub-llm",
+            "prompt_tokens": 50,
+            "completion_tokens": 10,
+        }

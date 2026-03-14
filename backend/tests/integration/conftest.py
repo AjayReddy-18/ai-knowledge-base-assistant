@@ -30,12 +30,7 @@ from app.services.interfaces.document_processing_service import (
 )
 from app.services.interfaces.storage_service import StorageServiceInterface
 
-try:
-    from app.services.interfaces.llm_service import LLMServiceInterface
-
-    _HAS_LLM_INTERFACE = True
-except ImportError:
-    _HAS_LLM_INTERFACE = False
+from app.services.interfaces.llm_service import LLMServiceInterface
 
 EMBEDDING_DIMENSION = 1536
 
@@ -49,15 +44,13 @@ def mock_externals(
     mock_llm_service: AsyncMock,
 ) -> dict:
     """Bundle all external service mocks for injection."""
-    externals: dict = {
+    return {
         EmbeddingServiceInterface: mock_embedding_service,
         VectorSearchServiceInterface: mock_vector_search_service,
         DocumentProcessingServiceInterface: mock_document_processing_service,
         StorageServiceInterface: mock_storage_service,
+        LLMServiceInterface: mock_llm_service,
     }
-    if _HAS_LLM_INTERFACE:
-        externals[LLMServiceInterface] = mock_llm_service
-    return externals
 
 
 @pytest.fixture()

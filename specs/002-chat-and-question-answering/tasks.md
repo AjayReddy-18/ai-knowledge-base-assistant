@@ -144,7 +144,7 @@
 
 **Prerequisites**: Phases 1–4 must be complete.
 
-- [ ] T110 [P] [US3] Implement Pydantic response schemas for chat in `backend/src/app/api/schemas.py`
+- [X] T110 [P] [US3] Implement Pydantic response schemas for chat in `backend/src/app/api/schemas.py`
   - **Description**: Add response models with camelCase aliases matching the API contract:
     - `ChatSessionResponse`: id, title, messageCount, createdAt, updatedAt
     - `ChatSessionListResponse`: sessions (list), total (int)
@@ -156,19 +156,19 @@
   - **Modules**: `backend/src/app/api/schemas.py`
   - **Commit**: `feat: add chat session and query Pydantic schemas`
 
-- [ ] T111 [P] [US5] Extend error handlers for chat-specific errors in `backend/src/app/api/error_handlers.py`
+- [X] T111 [P] [US5] Extend error handlers for chat-specific errors in `backend/src/app/api/error_handlers.py`
   - **Description**: Add `QuestionValidationError` → JSON response mapper. Map error codes: `QUESTION_REQUIRED` → 400, `QUESTION_TOO_LONG` → 400, `SESSION_NOT_FOUND` → 404, `NO_DOCUMENTS_INDEXED` → 422. Reuse existing `register_error_handlers` pattern.
   - **Tests**: Validated transitively by integration tests (IT-108, IT-109, IT-110, IT-111)
   - **Modules**: `backend/src/app/api/error_handlers.py`
   - **Commit**: `feat: add chat error handlers for validation and session errors`
 
-- [ ] T112 [P] [INFRA] Implement in-memory repositories for chat entities in `backend/src/app/domain/repositories.py`
+- [X] T112 [P] [INFRA] Implement in-memory repositories for chat entities in `backend/src/app/domain/repositories.py`
   - **Description**: Add `InMemoryChatSessionRepository` (save, find_by_id, find_all, delete), `InMemoryUserQueryRepository` (save, find_by_session_id, delete_by_session_id), `InMemoryRetrievedContextRepository` (save_batch, find_by_query_id, delete_by_session_id), `InMemoryAIResponseRepository` (save, find_by_query_id, delete_by_session_id). All async, dict-backed, following the existing pattern.
   - **Tests**: Validated transitively by all integration tests (CRUD operations must persist within a test)
   - **Modules**: `backend/src/app/domain/repositories.py`
   - **Commit**: `feat: add in-memory repositories for chat entities`
 
-- [ ] T113 [US1] Implement chat session and query API routes in `backend/src/app/api/routes/sessions.py`
+- [X] T113 [US1] Implement chat session and query API routes in `backend/src/app/api/routes/sessions.py`
   - **Description**: Implement 5 endpoints:
     - `POST /api/sessions` — Create session, return 201 with ChatSessionResponse
     - `GET /api/sessions` — Return ChatSessionListResponse
@@ -182,7 +182,7 @@
   - **Modules**: `backend/src/app/api/routes/sessions.py`
   - **Commit**: `feat: implement chat session and query SSE endpoints`
 
-- [ ] T114 [US1] Update FastAPI app factory in `backend/src/app/main.py`
+- [X] T114 [US1] Update FastAPI app factory in `backend/src/app/main.py`
   - **Description**: Update `create_app()` to:
     1. Create in-memory repositories for ChatSession, UserQuery, RetrievedContext, AIResponse
     2. Resolve `LLMServiceInterface` from overrides (default: `StubLLMService`)
