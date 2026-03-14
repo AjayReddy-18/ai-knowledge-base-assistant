@@ -134,7 +134,6 @@ def mock_embedding_repository() -> AsyncMock:
     repo = AsyncMock()
     repo.save_batch.return_value = None
     repo.delete_by_document_id.return_value = None
-    repo.count_by_document_id.return_value = 0
     return repo
 
 
