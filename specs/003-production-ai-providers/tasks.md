@@ -38,7 +38,7 @@
 
 **⚠ CRITICAL**: All tests in this phase must be written and committed while still failing. The subsequent phases turn them Green.
 
-- [ ] T303 [P] [US1] Write unit tests for `GeminiEmbeddingService` in `backend/tests/unit/services/test_gemini_embedding_service.py`
+- [X] T303 [P] [US1] Write unit tests for `GeminiEmbeddingService` in `backend/tests/unit/services/gemini/test_gemini_embedding_service.py`
   - **Description**: Write 10 unit tests covering:
     - UT-301: `embed()` returns 768-dimensional vector; mock verifies correct model and `output_dimensionality=768`
     - UT-302: `embed_batch()` with 3 texts returns 3 vectors of 768 dimensions; single API call
@@ -55,7 +55,7 @@
   - **Modules**: Test file only
   - **Commit**: `test: add unit tests for GeminiEmbeddingService (Red state)`
 
-- [ ] T304 [P] [US2] Write unit tests for `GeminiLLMService` in `backend/tests/unit/services/test_gemini_llm_service.py`
+- [X] T304 [P] [US2] Write unit tests for `GeminiLLMService` in `backend/tests/unit/services/gemini/test_gemini_llm_service.py`
   - **Description**: Write 9 unit tests covering:
     - UT-320: `generate()` yields token strings from mocked stream
     - UT-321: `generate()` with API failure mid-stream raises error
@@ -71,7 +71,7 @@
   - **Modules**: Test file only
   - **Commit**: `test: add unit tests for GeminiLLMService (Red state)`
 
-- [ ] T305 [P] [US3] Write unit tests for provider selection in `backend/tests/unit/services/test_provider_selection.py`
+- [X] T305 [P] [US3] Write unit tests for provider selection in `backend/tests/unit/services/gemini/test_provider_selection.py`
   - **Description**: Write 5 unit tests covering:
     - UT-340: `GEMINI_API_KEY` not set → `create_app()` uses stub services
     - UT-341: `GEMINI_API_KEY` set to valid value → `create_app()` uses Gemini services
