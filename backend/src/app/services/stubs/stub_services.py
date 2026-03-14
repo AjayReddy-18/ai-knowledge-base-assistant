@@ -28,11 +28,36 @@ class StubEmbeddingService:
 
 
 class StubVectorSearchService:
+    def __init__(self) -> None:
+        self._index: list[dict] = []
+
     async def store(self, embeddings: list) -> None:
-        pass
+        for emb in embeddings:
+            self._index.append({
+                "document_id": str(emb.document_id),
+                "document_filename": f"doc-{emb.document_id}.pdf",
+                "chunk_text": emb.chunk_text,
+                "chunk_index": emb.chunk_index,
+                "token_count": emb.token_count,
+            })
 
     async def delete_by_document(self, document_id: UUID) -> None:
-        pass
+        self._index = [
+            e for e in self._index if e["document_id"] != str(document_id)
+        ]
+
+    async def search(self, query_vector: list[float], top_k: int = 5) -> list[dict]:
+        results = []
+        for i, entry in enumerate(self._index[:top_k]):
+            results.append({
+                "document_id": entry["document_id"],
+                "document_filename": entry["document_filename"],
+                "chunk_text": entry["chunk_text"],
+                "chunk_index": entry["chunk_index"],
+                "relevance_score": round(0.95 - i * 0.05, 2),
+                "token_count": entry["token_count"],
+            })
+        return results
 
 
 class StubStorageService:

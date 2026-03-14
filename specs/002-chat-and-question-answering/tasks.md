@@ -203,7 +203,7 @@
 
 **Purpose**: Update stub services so the app runs end-to-end without real external services (E2E tests, local dev).
 
-- [ ] T115 [INFRA] Add `StubLLMService` and extend `StubVectorSearchService` in `backend/src/app/services/stubs/stub_services.py`
+- [X] T115 [INFRA] Add `StubLLMService` and extend `StubVectorSearchService` in `backend/src/app/services/stubs/stub_services.py`
   - **Description**:
     - `StubLLMService`: Implements `LLMServiceInterface`. `generate()` yields a canned answer token-by-token ("Based on the provided context, " + truncated summary). `generate_full()` returns the same as a complete response with deterministic token counts.
     - Extend `StubVectorSearchService` with `search()` that returns up to `top_k` results from a mock in-memory index (populated when `store()` is called). Each result includes `document_id`, `document_filename`, `chunk_text`, `chunk_index`, `relevance_score` (decreasing from 0.95), and `token_count`.
