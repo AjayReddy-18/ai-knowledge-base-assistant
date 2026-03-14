@@ -172,6 +172,11 @@ class TestGeminiRAGQuery:
         async with AsyncClient(
             transport=transport, base_url="http://test"
         ) as client:
+            upload_resp = await client.post(
+                "/api/documents", files=_make_pdf_upload()
+            )
+            assert upload_resp.status_code == 201
+
             session_resp = await client.post("/api/sessions")
             assert session_resp.status_code == 201
             session_id = session_resp.json()["id"]
@@ -230,6 +235,11 @@ class TestGeminiLLMFailure:
         async with AsyncClient(
             transport=transport, base_url="http://test"
         ) as client:
+            upload_resp = await client.post(
+                "/api/documents", files=_make_pdf_upload()
+            )
+            assert upload_resp.status_code == 201
+
             session_resp = await client.post("/api/sessions")
             session_id = session_resp.json()["id"]
 
