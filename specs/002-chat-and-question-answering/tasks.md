@@ -78,7 +78,7 @@
 
 **Purpose**: Implement the deterministic, pure-logic services with no external dependencies.
 
-- [ ] T107 [P] [US5] Implement `QuestionValidator` in `backend/src/app/services/question_validator.py`
+- [X] T107 [P] [US5] Implement `QuestionValidator` in `backend/src/app/services/question_validator.py`
   - **Description**: Create `QuestionValidationError` exception with `code` and `message` attributes. Implement `validate_question(question: str | None) -> None` that checks: (1) question is not None/empty/whitespace → `QUESTION_REQUIRED`, (2) length ≤ 1000 chars → `QUESTION_TOO_LONG`. Return None on success.
   - **Tests**: `backend/tests/unit/services/test_question_validation.py` (5 tests)
     - UT-101 through UT-105 (valid, empty, whitespace, too long, boundary)
@@ -86,7 +86,7 @@
   - **Exports**: `validate_question`, `QuestionValidationError`
   - **Commit**: `feat: implement question validation`
 
-- [ ] T108 [P] [US1] Implement `PromptBuilder` in `backend/src/app/services/prompt_builder.py`
+- [X] T108 [P] [US1] Implement `PromptBuilder` in `backend/src/app/services/prompt_builder.py`
   - **Description**: Create `PromptBuilder` class with `__init__(context_token_budget: int = 4000)`. Implement `build(question: str, context_chunks: list[dict]) -> str` that:
     1. Assembles a system instruction section
     2. Adds context chunks in rank order (highest relevance first), truncating to stay within the token budget
