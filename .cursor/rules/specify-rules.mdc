@@ -9,6 +9,8 @@ alwaysApply: true
 Auto-generated from all feature plans. Last updated: 2026-03-14
 
 ## Active Technologies
+- Python 3.11+ (runtime: 3.14) + FastAPI, pypdf (new) (004-real-pdf-extraction)
+- In-memory repositories (existing) (004-real-pdf-extraction)
 
 - Python 3.11+ (backend only — no frontend changes) + FastAPI, Pydantic, uvicorn (existing); `google-genai` (new) (003-production-ai-providers)
 
@@ -28,6 +30,7 @@ cd src [ONLY COMMANDS FOR ACTIVE TECHNOLOGIES][ONLY COMMANDS FOR ACTIVE TECHNOLO
 Python 3.11+ (backend only — no frontend changes): Follow standard conventions
 
 ## Recent Changes
+- 004-real-pdf-extraction: Added Python 3.11+ (runtime: 3.14) + FastAPI, pypdf (new)
 
 - 003-production-ai-providers: Added Python 3.11+ (backend only — no frontend changes) + FastAPI, Pydantic, uvicorn (existing); `google-genai` (new)
 
